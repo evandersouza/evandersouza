@@ -1,0 +1,203 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Ventre Heureux - Wellness Design System 
+All colors are HSL format for perfect theming support
+*/
+
+@layer base {
+  :root {
+    /* Base Colors - Soft wellness palette */
+    --background: 120 25% 98%;
+    --foreground: 150 15% 15%;
+
+    /* Cards with subtle green tint */
+    --card: 120 30% 97%;
+    --card-foreground: 150 15% 20%;
+
+    /* Popover elements */
+    --popover: 120 25% 98%;
+    --popover-foreground: 150 15% 15%;
+
+    /* Primary - Soft green wellness theme */
+    --primary: 140 35% 45%;
+    --primary-foreground: 120 25% 98%;
+    --primary-glow: 140 40% 55%;
+
+    /* Secondary - Lavender accent */
+    --secondary: 280 25% 90%;
+    --secondary-foreground: 280 30% 25%;
+
+    /* Muted tones */
+    --muted: 120 20% 94%;
+    --muted-foreground: 150 12% 45%;
+
+    /* Accent - Soft purple */
+    --accent: 280 30% 85%;
+    --accent-foreground: 280 35% 20%;
+
+    /* Success and wellness */
+    --success: 140 45% 50%;
+    --success-foreground: 120 25% 98%;
+
+    /* Warning for inflammatory foods */
+    --warning: 25 85% 60%;
+    --warning-foreground: 0 0% 98%;
+
+    /* Destructive */
+    --destructive: 0 75% 60%;
+    --destructive-foreground: 0 0% 98%;
+
+    /* Borders and inputs */
+    --border: 120 20% 88%;
+    --input: 120 20% 92%;
+    --ring: 140 35% 45%;
+
+    /* Gradients for wellness vibes */
+    --gradient-wellness: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--primary-glow)));
+    --gradient-soft: linear-gradient(180deg, hsl(var(--background)), hsl(var(--muted)));
+    --gradient-card: linear-gradient(145deg, hsl(var(--card)), hsl(var(--muted)));
+
+    /* Shadows with wellness glow */
+    --shadow-soft: 0 4px 20px -8px hsl(var(--primary) / 0.15);
+    --shadow-wellness: 0 8px 30px -10px hsl(var(--primary) / 0.25);
+    --shadow-glow: 0 0 40px hsl(var(--primary-glow) / 0.3);
+
+    /* Border radius for modern feel */
+    --radius: 0.75rem;
+    --radius-lg: 1rem;
+    --radius-xl: 1.25rem;
+
+    /* Transitions */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  }
+
+  .dark {
+    /* Dark mode with calming evening tones */
+    --background: 150 25% 8%;
+    --foreground: 120 20% 90%;
+
+    --card: 150 20% 10%;
+    --card-foreground: 120 15% 85%;
+
+    --popover: 150 25% 8%;
+    --popover-foreground: 120 20% 90%;
+
+    --primary: 140 40% 60%;
+    --primary-foreground: 150 25% 8%;
+    --primary-glow: 140 45% 70%;
+
+    --secondary: 280 20% 15%;
+    --secondary-foreground: 280 25% 80%;
+
+    --muted: 150 15% 12%;
+    --muted-foreground: 120 10% 60%;
+
+    --accent: 280 25% 20%;
+    --accent-foreground: 280 30% 85%;
+
+    --success: 140 50% 65%;
+    --success-foreground: 150 25% 8%;
+
+    --warning: 25 80% 65%;
+    --warning-foreground: 150 25% 8%;
+
+    --destructive: 0 70% 65%;
+    --destructive-foreground: 150 25% 8%;
+
+    --border: 150 15% 18%;
+    --input: 150 15% 15%;
+    --ring: 140 40% 60%;
+
+    /* Dark mode gradients */
+    --gradient-wellness: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--primary-glow)));
+    --gradient-soft: linear-gradient(180deg, hsl(var(--background)), hsl(var(--muted)));
+    --gradient-card: linear-gradient(145deg, hsl(var(--card)), hsl(var(--muted)));
+
+    /* Dark shadows */
+    --shadow-soft: 0 4px 20px -8px hsl(0 0% 0% / 0.3);
+    --shadow-wellness: 0 8px 30px -10px hsl(var(--primary) / 0.4);
+    --shadow-glow: 0 0 40px hsl(var(--primary-glow) / 0.5);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+
+  /* Custom animations for wellness app */
+  @keyframes gentle-float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-8px); }
+  }
+
+  @keyframes wellness-pulse {
+    0%, 100% { 
+      opacity: 1;
+      transform: scale(1);
+    }
+    50% { 
+      opacity: 0.8;
+      transform: scale(1.05);
+    }
+  }
+
+  @keyframes slide-in-bottom {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .animate-float {
+    animation: gentle-float 3s ease-in-out infinite;
+  }
+
+  .animate-wellness-pulse {
+    animation: wellness-pulse 2s ease-in-out infinite;
+  }
+
+  .animate-slide-in {
+    animation: slide-in-bottom 0.6s ease-out;
+  }
+
+  /* Smooth transitions for all interactive elements */
+  .transition-wellness {
+    transition: var(--transition-smooth);
+  }
+
+  .transition-bounce {
+    transition: var(--transition-bounce);
+  }
+
+  /* Wellness-themed scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    background: hsl(var(--muted));
+    border-radius: var(--radius);
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--primary) / 0.3);
+    border-radius: var(--radius);
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--primary) / 0.5);
+  }
+}
