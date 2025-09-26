@@ -89,25 +89,25 @@ export const baseTranslations: TranslationMap = {
     pt: "Criar conta",
     en: "Create account",
     es: "Crear cuenta",
-    fr: "Creer un compte",
+    fr: "Créer un compte",
   },
   "auth.signInTitle": {
     pt: "Entrar",
     en: "Sign in",
-    es: "Iniciar sesion",
+    es: "Iniciar sesión",
     fr: "Se connecter",
   },
   "auth.registerSubtitle": {
     pt: "Cadastre-se para salvar seus dados",
     en: "Register to save your data",
-    es: "Registrate para guardar tus datos",
-    fr: "Inscrivez-vous pour enregistrer vos donnees",
+    es: "Regístrate para guardar tus datos",
+    fr: "Inscrivez-vous pour enregistrer vos données",
   },
   "auth.signInSubtitle": {
     pt: "Acesse com seu e-mail e senha",
-    en: "Access with your email and password",
-    es: "Accede con tu correo y contrasena",
-    fr: "Accedez avec votre email et mot de passe",
+    en: "Sign in with your email and password",
+    es: "Accede con tu correo y contraseña",
+    fr: "Connectez-vous avec votre e-mail et votre mot de passe",
   },
   "auth.nameLabel": {
     pt: "Nome",
@@ -136,7 +136,7 @@ export const baseTranslations: TranslationMap = {
   "auth.passwordLabel": {
     pt: "Senha",
     en: "Password",
-    es: "Contrasena",
+    es: "Contraseña",
     fr: "Mot de passe",
   },
   "auth.passwordPlaceholder": {
@@ -161,37 +161,37 @@ export const baseTranslations: TranslationMap = {
     pt: "Criar conta",
     en: "Create account",
     es: "Crear cuenta",
-    fr: "Creer un compte",
+    fr: "Créer un compte",
   },
   "auth.signInCta": {
     pt: "Entrar",
     en: "Sign in",
-    es: "Entrar",
+    es: "Iniciar sesión",
     fr: "Se connecter",
   },
   "auth.haveAccount": {
-    pt: "Ja tenho conta",
+    pt: "Já tenho conta",
     en: "I already have an account",
     es: "Ya tengo cuenta",
-    fr: "J'ai deja un compte",
+    fr: "J'ai déjà un compte",
   },
   "auth.createAccount": {
     pt: "Criar conta",
     en: "Create account",
     es: "Crear cuenta",
-    fr: "Creer un compte",
+    fr: "Créer un compte",
   },
   "auth.error.missingFields": {
     pt: "Preencha nome, e-mail e senha",
-    en: "Please fill name, email and password",
-    es: "Completa nombre, correo y contrasena",
-    fr: "Renseignez le nom, l'email et le mot de passe",
+    en: "Please enter your name, email, and password",
+    es: "Completa tu nombre, correo y contraseña",
+    fr: "Renseignez votre nom, votre e-mail et votre mot de passe",
   },
   "auth.error.invalidCredentials": {
-    pt: "E-mail ou senha invalidos",
+    pt: "E-mail ou senha inválidos",
     en: "Email or password is invalid",
-    es: "Correo o contrasena invalidos",
-    fr: "Email ou mot de passe invalide",
+    es: "Correo o contraseña inválidos",
+    fr: "E-mail ou mot de passe invalide",
   },
   "navigation.home": {
     pt: "Inicio",
@@ -743,7 +743,7 @@ export const baseTranslations: TranslationMap = {
     pt: "Mantenha a garrafa por perto e beba aos poucos",
     en: "Keep your bottle nearby and sip through the day",
     es: "Mantene la botella cerca y bebe poco a poco",
-    fr: "Gardez votre bouteille pres de vous et buvez par petites gorg�es",
+    fr: "Gardez votre bouteille pres de vous et buvez par petites gorgées",
   },
   "routine.habit.lightDinner.title": {
     pt: "Jantar leve",
@@ -794,8 +794,3 @@ export const baseTranslations: TranslationMap = {
     fr: "Bravo! Et si vous commenciez le defi de 7 jours?",
   },
 };
-
-
-
-
-

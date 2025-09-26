@@ -2,6 +2,7 @@ import React, { createContext, useContext, useEffect, useMemo, useState } from "
 import { useAuth } from "@/context/AuthContext";
 import { LanguageCode, TranslationMap, languageLabels } from "@/types/i18n";
 import { baseTranslations } from "@/i18n/dictionary";
+import { extraTranslations } from "@/i18n/extra";
 
 interface LanguageContextValue {
   language: LanguageCode;
@@ -14,7 +15,7 @@ const LanguageContext = createContext<LanguageContextValue | undefined>(undefine
 
 const LANGUAGE_STORAGE_KEY = "app.language";
 
-const translations: TranslationMap = { ...baseTranslations };
+const translations: TranslationMap = { ...baseTranslations, ...extraTranslations };
 
 const replaceParams = (template: string, params?: Record<string, string | number>) => {
   if (!params) return template;
