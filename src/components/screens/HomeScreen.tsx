@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useMemo } from "react";
 import {
   Sparkles,
   ClipboardList,
@@ -7,6 +7,7 @@ import {
   Heart,
   AlertTriangle,
   CheckCircle,
+  Flame,
   Droplet,
   Leaf,
   Moon,
@@ -19,10 +20,12 @@ import {
 import { WellnessCard } from "../ui/card-wellness";
 import { Button } from "../ui/button";
 import { Progress } from "../ui/progress";
+import { Badge } from "../ui/badge";
 import heroDesktop from "@/assets/hero-ventre-desktop.png.png";
 import heroMobile from "@/assets/hero-ventre-mobile.png.png";
 import { QuestionnaireResults } from "@/types/questionnaire";
 import { useTranslation } from "@/context/LanguageContext";
+import { useAuth } from "@/context/AuthContext";
 
 type RoutinePeriod = "morning" | "afternoon" | "evening";
 
@@ -111,8 +114,75 @@ const HomeScreen: React.FC<HomeScreenProps> = ({
   onGoToDiet,
   onGoToRoutine,
 }) => {
-  const { t } = useTranslation();
+  const { t, language } = useTranslation();
+  const { user } = useAuth();
+  const progress = user?.progress;
 
+  const progressMilestoneBadges = useMemo(
+    () =>
+      (progress?.milestones ?? []).map((key) => ({
+        key,
+        label: t(`progress.overview.milestone.${key}`),
+      })),
+    [progress?.milestones, t]
+  );
+
+  const monthlySummary = progress?.monthlySummary;
+  const monthlyGoal = 20;
+  const monthlyPercent = monthlySummary
+    ? Math.min(100, Math.round((monthlySummary.completions / monthlyGoal) * 100))
+    : 0;
+  const monthlyRemaining = monthlySummary
+    ? Math.max(0, monthlyGoal - monthlySummary.completions)
+    : monthlyGoal;
+
+  const formattedMonthlyLabel = useMemo(() => {
+    if (!monthlySummary?.month) return null;
+    const parts = monthlySummary.month.split("-").map((value) => Number(value));
+    if (parts.length < 2 || Number.isNaN(parts[0]) || Number.isNaN(parts[1])) {
+      return monthlySummary.month;
+    }
+    const date = new Date(Date.UTC(parts[0], parts[1] - 1, 1));
+    return new Intl.DateTimeFormat(language, { month: "long", year: "numeric" }).format(date);
+  }, [monthlySummary?.month, language]);
+
+  const monthlyUpdatedLabel = useMemo(() => {
+    if (!monthlySummary?.updatedAt) return null;
+    const date = new Date(monthlySummary.updatedAt);
+    if (Number.isNaN(date.getTime())) return null;
+    return new Intl.DateTimeFormat(language, { day: "2-digit", month: "short" }).format(date);
+  }, [monthlySummary?.updatedAt, language]);
+
+  const monthlyMilestoneBadges = useMemo(
+    () =>
+      (monthlySummary?.milestones ?? []).map((key) => ({
+        key,
+        label: t(`progress.overview.milestone.${key}`),
+      })),
+    [monthlySummary?.milestones, t]
+  );
+
+  const monthlyFocusMessage = monthlySummary
+    ? t(`progress.monthly.focus.${monthlySummary.focusKey ?? "startStrong"}`)
+    : t("progress.monthly.focus.startStrong");
+
+  const formattedLastChallenge = useMemo(() => {
+    if (!progress?.lastChallengeCompletion) return null;
+    const date = new Date(`${progress.lastChallengeCompletion}T00:00:00Z`);
+    if (Number.isNaN(date.getTime())) {
+      return progress.lastChallengeCompletion;
+    }
+    return new Intl.DateTimeFormat(language, { day: "2-digit", month: "short" }).format(date);
+  }, [progress?.lastChallengeCompletion, language]);
+
+  const formattedLastRoutine = useMemo(() => {
+    if (!progress?.lastRoutineCompletion) return null;
+    const date = new Date(`${progress.lastRoutineCompletion}T00:00:00Z`);
+    if (Number.isNaN(date.getTime())) {
+      return progress.lastRoutineCompletion;
+    }
+    return new Intl.DateTimeFormat(language, { day: "2-digit", month: "short" }).format(date);
+  }, [progress?.lastRoutineCompletion, language]);
   const profileIcon = React.useMemo(() => {
     switch (questionnaireResults?.profile) {
       case "sensitive":
@@ -304,6 +374,110 @@ const HomeScreen: React.FC<HomeScreenProps> = ({
           </WellnessCard>
         )}
 
+        {progress && (
+          <WellnessCard
+            title={t("home.progress.title")}
+            description={t("home.progress.subtitle")}
+            variant="default"
+            icon={<Flame className="w-5 h-5 text-primary" />}
+          >
+            <div className="space-y-4">
+              <div className="grid gap-3 sm:grid-cols-3">
+                <div className="rounded-xl bg-primary/10 p-4">
+                  <p className="text-xs font-semibold uppercase text-primary/70">
+                    {t("home.progress.metric.challengeStreak")}
+                  </p>
+                  <p className="text-2xl font-bold text-primary">{progress.challengeStreak}</p>
+                  <p className="text-xs text-muted-foreground mt-1">
+                    {formattedLastChallenge
+                      ? t("home.progress.lastChallenge", { date: formattedLastChallenge })
+                      : t("home.progress.lastChallengeEmpty")}
+                  </p>
+                </div>
+                <div className="rounded-xl bg-muted/30 p-4">
+                  <p className="text-xs font-semibold uppercase text-muted-foreground">
+                    {t("home.progress.metric.routineStreak")}
+                  </p>
+                  <p className="text-2xl font-bold text-foreground">{progress.routineStreak}</p>
+                  <p className="text-xs text-muted-foreground mt-1">
+                    {formattedLastRoutine
+                      ? t("home.progress.lastRoutine", { date: formattedLastRoutine })
+                      : t("home.progress.lastRoutineEmpty")}
+                  </p>
+                </div>
+                <div className="rounded-xl bg-primary/5 p-4">
+                  <p className="text-xs font-semibold uppercase text-primary/70">
+                    {t("home.progress.metric.monthlyPlans")}
+                  </p>
+                  <p className="text-2xl font-bold text-primary">
+                    {monthlySummary?.completions ?? 0}/{monthlyGoal}
+                  </p>
+                  <p className="text-xs text-muted-foreground mt-1">
+                    {t("home.progress.planSummary", { remaining: monthlyRemaining })}
+                  </p>
+                </div>
+              </div>
+
+              <div className="space-y-2">
+                <div className="flex items-center justify-between text-sm">
+                  <span className="text-muted-foreground">{t("home.progress.planPercentLabel")}</span>
+                  <span className="text-primary font-semibold">{monthlyPercent}%</span>
+                </div>
+                <Progress value={monthlyPercent} className="h-2" />
+                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 text-xs text-muted-foreground">
+                  <span>
+                    {formattedMonthlyLabel
+                      ? t("home.progress.monthlyLabel", { month: formattedMonthlyLabel })
+                      : t("home.progress.monthlyPlaceholder")}
+                  </span>
+                  {monthlyUpdatedLabel && (
+                    <span>{t("home.progress.updatedLabel", { date: monthlyUpdatedLabel })}</span>
+                  )}
+                </div>
+                <p className="text-sm text-muted-foreground">{monthlyFocusMessage}</p>
+                {monthlyMilestoneBadges.length > 0 && (
+                  <div className="flex flex-wrap gap-2">
+                    {monthlyMilestoneBadges.map((item) => (
+                      <Badge key={`monthly-${item.key}`} variant="outline">
+                        {item.label}
+                      </Badge>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              <div className="space-y-2">
+                <p className="text-xs font-semibold uppercase text-muted-foreground tracking-wide">
+                  {t("home.progress.milestonesTitle")}
+                </p>
+                <div className="flex flex-wrap gap-2">
+                  {progressMilestoneBadges.length > 0 ? (
+                    progressMilestoneBadges.map((item) => (
+                      <Badge key={item.key} variant="secondary" className="bg-primary/10 text-primary border-primary/20">
+                        {item.label}
+                      </Badge>
+                    ))
+                  ) : (
+                    <span className="text-xs text-muted-foreground">
+                      {t("home.progress.milestonesEmpty")}
+                    </span>
+                  )}
+                </div>
+              </div>
+
+              <div className="flex flex-col gap-2 sm:flex-row">
+                {onGoToRoutine && (
+                  <Button className="flex-1" size="sm" onClick={onGoToRoutine}>
+                    {t("home.progress.ctaRoutine")}
+                  </Button>
+                )}
+                <Button className="flex-1" size="sm" variant="outline" onClick={onGoToDiet}>
+                  {t("home.progress.ctaPlan")}
+                </Button>
+              </div>
+            </div>
+          </WellnessCard>
+        )}
         {questionnaireResults && (formattedWeight || formattedHeight || formattedBmi) && (
           <WellnessCard
             title={t("home.bodyData.title")}

@@ -33,10 +33,25 @@ const LoginScreen: React.FC = () => {
         setError(t("auth.error.missingFields"));
         return;
       }
-      await register({ name, email, password, photoDataUrl, language });
+      const result = await register({ name, email, password, photoDataUrl, language });
+      if (!result.success) {
+        const message = result.error?.toLowerCase().includes("already")
+          ? t("auth.error.emailInUse")
+          : t("auth.error.generic");
+        setError(message);
+        return;
+      }
+      setError(null);
     } else {
-      const ok = await login(email, password);
-      if (!ok) setError(t("auth.error.invalidCredentials"));
+      const result = await login(email, password);
+      if (!result.success) {
+        const message = result.error?.toLowerCase().includes("invalid")
+          ? t("auth.error.invalidCredentials")
+          : t("auth.error.generic");
+        setError(message);
+        return;
+      }
+      setError(null);
     }
   };
 

@@ -28,9 +28,13 @@ const ProfileScreen: React.FC = () => {
     setSelectedLanguage(language);
   }, [language]);
 
-  const onSave = () => {
+  const onSave = async () => {
     setLanguage(selectedLanguage);
-    updateProfile({ name, photoDataUrl: photo });
+    try {
+      await updateProfile({ name, photoDataUrl: photo });
+    } catch (error) {
+      console.error("profile: failed to update user", error);
+    }
   };
 
   return (

@@ -48,7 +48,9 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     setLanguageState(lang);
     persistLanguage(lang);
     if (user && user.language !== lang) {
-      updateProfile({ language: lang });
+      updateProfile({ language: lang }).catch((error) => {
+        console.error("language: failed to persist selection", error);
+      });
     }
   };
 
